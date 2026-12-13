@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <nav id="nav"><button data-s="hoy" class="on">⏰ HOY</button><button data-s="opciones">💰 Opciones y precios</button><button data-s="boletos">🎟️ Entradas</button><button data-s="llevar">🎒 Llevar</button><button data-s="fuentes">🔗 Fuentes</button></nav>
 <main>
 <section id="hoy" class="on">
-<div class="now"><b>Domingo 13, desde las 5:21 en el hotel.</b> Horas aproximadas: los colectivos salen cuando se llenan y los horarios del tren local no están confirmados. Marcá cada paso: <b id="pct">0%</b></div><div class="bar"><i id="barI"></i></div>
+<div class="now"><b>Domingo 13 · salida del hotel 6:35.</b> Horas aproximadas: los colectivos salen cuando se llenan y los horarios del tren local no están confirmados. Marcá cada paso: <b id="pct">0%</b></div><div class="bar"><i id="barI"></i></div>
 <div id="steps"></div>
 <div class="note">⚠️ Si en Ollantaytambo no hay lugar en el Tren Local → ahí mismo PeruRail (tarifa para peruanos / cupón PER50) o Inca Rail. No vuelvan a Cusco.</div>
 </section>
@@ -69,16 +69,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </main>
 <script>
 const STEPS=[
-{h:'5:21',t:'Alistarse y hacer check-out',d:'DNI original de los dos (sin DNI no hay tren local ni entradas), poncho, abrigo, agua, efectivo en billetes chicos. Dejar la maleta grande guardada en el hotel.'},
-{h:'5:45',t:'Salir hacia la calle Pavitos',d:'10–15 min a pie, cerca de la Av. Grau. Si aún está oscuro, taxi corto.'},
-{h:'6:00',t:'Colectivo a Ollantaytambo · S/10–15 c/u',d:'Camionetas blancas con cartel “Ollantaytambo”. Salen cuando se llenan. Se paga al llegar. Si no hay, negociar taxi (precio antes de subir).',tag:['warn','sale cuando se llena']},
-{h:'7:30',t:'Plaza de Ollantaytambo → estación (10 min a pie)',d:'1 h 30–2 h de viaje; en lluvias puede tardar más.'},
-{h:'7:45',t:'Ventanilla del Tren Local: comprar con DNI',d:'Cada uno presente con su DNI, como “residente en Perú”. Preguntar también por la vuelta. Sujeto a espacio.',tag:['warn','sujeto a cupo']},
+{h:'6:20',t:'Alistarse y hacer check-out',d:'DNI original de los dos (sin DNI no hay tren local ni entradas), poncho, abrigo, agua, efectivo en billetes chicos. Dejar la maleta grande guardada en el hotel.'},
+{h:'6:35',t:'Salir hacia la calle Pavitos',d:'10–15 min a pie, cerca de la Av. Grau (o taxi corto).'},
+{h:'6:50',t:'Colectivo a Ollantaytambo · S/10–15 c/u',d:'Camionetas blancas con cartel “Ollantaytambo”. Salen cuando se llenan. Se paga al llegar. Si no hay, negociar taxi (precio antes de subir).',tag:['warn','sale cuando se llena']},
+{h:'~8:40',t:'Plaza de Ollantaytambo → estación (10 min a pie)',d:'1 h 30–2 h de viaje; en lluvias puede tardar más.'},
+{h:'~8:50',t:'Ventanilla del Tren Local: comprar con DNI',d:'Cada uno presente con su DNI, como “residente en Perú”. Preguntar también por la vuelta. Sujeto a espacio.',tag:['warn','sujeto a cupo']},
 {h:'→',t:'Si NO hay Tren Local: PeruRail o Inca Rail ahí mismo',d:'Preguntar tarifa para peruanos (cupón PER50 en PeruRail). Próximo tren con lugar.',tag:['bad','plan B']},
-{h:'~9:30',t:'Tren a Aguas Calientes (~1 h 30)',d:'Bajar solo en la estación final.'},
-{h:'~10:30',t:'Centro Cultural de Machupicchu Pueblo → entradas',d:'Con DNI. 2-A o 2-B. Preguntar si venden para el martes (hasta 3 días antes). Si no hay: 1-B o 3-B.',tag:['ok','objetivo del día']},
-{h:'~12:00',t:'Comprar el tren de vuelta',d:'Si la visita es el martes, regreso antes de las 15:00 (vuelo 23:59).'},
-{h:'~12:30',t:'Almuerzo y hotel en Aguas Calientes',d:'Comer liviano.'},
+{h:'~9:30–10:30',t:'Tren a Aguas Calientes (~1 h 30)',d:'Hora según el tren que consigan. Bajar solo en la estación final.'},
+{h:'~11:30',t:'Centro Cultural de Machupicchu Pueblo → entradas',d:'Con DNI. 2-A o 2-B. Preguntar si venden para el martes (hasta 3 días antes). Si no hay: 1-B o 3-B.',tag:['ok','objetivo del día']},
+{h:'~12:30',t:'Comprar el tren de vuelta',d:'Si la visita es el martes, regreso antes de las 15:00 (vuelo 23:59).'},
+{h:'~13:00',t:'Almuerzo y hotel en Aguas Calientes',d:'Comer liviano.'},
 {h:'Tarde',t:'Boletos de bus Consettur para el día de la visita',d:'Av. Hermanos Ayar, 5:00–21:00. Tarde libre: aguas termales y mercado.'},
 {h:'Día MP',t:'Machu Picchu 🎉',d:'Bus temprano o subir a pie. Llegar 30 min antes del horario. Poncho, agua, DNI y entrada.'},
 {h:'Regreso',t:'Tren a Ollantaytambo + colectivo/taxi a Cusco',d:'Con varias horas de margen para el vuelo del martes 23:59.'}];
