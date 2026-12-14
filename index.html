@@ -25,13 +25,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .now{border-left:3px solid var(--acc);padding:8px 12px;background:rgba(47,111,222,.08);border-radius:6px;margin:0 0 10px;font-size:13.5px}
 </style></head><body>
 <header><h1>🚆 Cusco → Machu Picchu sin agencia</h1><div class="sub">Desde Pucara's Hotel (Chaparro 181) · Pareja peruana · Temporada de lluvias · Vuelo de regreso: martes 15, 23:59</div></header>
-<nav id="nav"><button data-s="hoy" class="on">⏰ HOY</button><button data-s="mapa">🗺️ Mapa</button><button data-s="aloja">🏨 Alojamiento</button><button data-s="opciones">💰 Opciones y precios</button><button data-s="boletos">🎟️ Entradas</button><button data-s="llevar">🎒 Llevar</button><button data-s="fuentes">🔗 Fuentes</button></nav>
+<nav id="nav"><button data-s="hoy" class="on">⏰ Plan</button><button data-s="mapa">🗺️ Mapa</button><button data-s="aloja">🏨 Alojamiento</button><button data-s="opciones">💰 Opciones y precios</button><button data-s="boletos">🎟️ Entradas</button><button data-s="llevar">🎒 Llevar</button><button data-s="fuentes">🔗 Fuentes</button></nav>
 <main>
 <section id="hoy" class="on">
-<div class="card salida"><label for="dep"><b>🕒 Hora de salida del hotel:</b></label><input id="dep" type="time" value="06:35"><small>Cambiala y todas las horas se recalculan.</small></div>
-<div class="now">Horas aproximadas: los colectivos salen cuando se llenan y los horarios del tren local no están confirmados. Marcá cada paso: <b id="pct">0%</b></div><div class="bar"><i id="barI"></i></div>
+<div class="now"><b>Plan final:</b> tren hoy 21:00 · entradas lunes 5:30 · Machu Picchu martes 9:00 · tren de vuelta 13:00 · vuelo 23:59. Marcá cada paso: <b id="pct">0%</b></div><div class="bar"><i id="barI"></i></div>
 <div id="steps"></div>
-<div class="note">⚠️ Si en Ollantaytambo no hay lugar en el Tren Local → ahí mismo PeruRail (tarifa para peruanos / cupón PER50) o Inca Rail. No vuelvan a Cusco.</div>
+
 </section>
 <section id="mapa">
 <div id="map"></div>
@@ -103,19 +102,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </main>
 <script>
 const STEPS=[
-{o:-15,p:0,t:'Alistarse y hacer check-out',d:'DNI original de los dos (sin DNI no hay tren local ni entradas), poncho, abrigo, agua, efectivo en billetes chicos. Dejar la maleta grande guardada en el hotel.'},
-{o:0,p:1,t:'Salir hacia la calle Pavitos',d:'10–15 min a pie, cerca de la Av. Grau (o taxi corto).'},
-{o:15,p:1,t:'Colectivo a Ollantaytambo · S/10–15 c/u',d:'Camionetas blancas con cartel “Ollantaytambo”. Salen cuando se llenan. Se paga al llegar. Si no hay, negociar taxi (precio antes de subir).',tag:['warn','sale cuando se llena']},
-{o:125,a:1,p:2,t:'Plaza de Ollantaytambo → estación (10 min a pie)',d:'1 h 30–2 h de viaje; en lluvias puede tardar más.'},
-{o:135,a:1,p:3,t:'Ventanilla del Tren Local: comprar con DNI',d:'Cada uno presente con su DNI, como “residente en Perú”. Preguntar también por la vuelta. Sujeto a espacio.',tag:['warn','sujeto a cupo']},
-{h:'→',p:3,t:'Si NO hay Tren Local: PeruRail o Inca Rail ahí mismo',d:'Preguntar tarifa para peruanos (cupón PER50 en PeruRail). Próximo tren con lugar.',tag:['bad','plan B']},
-{o:175,o2:235,a:1,p:4,t:'Tren a Aguas Calientes (~1 h 30)',d:'Hora según el tren que consigan. Bajar solo en la estación final.'},
-{o:295,a:1,p:5,t:'Centro Cultural de Machupicchu Pueblo → entradas',d:'Con DNI. 2-A o 2-B. Preguntar si venden para el martes (hasta 3 días antes). Si no hay: 1-B o 3-B.',tag:['ok','objetivo del día']},
-{o:355,a:1,p:4,t:'Comprar el tren de vuelta',d:'Si la visita es el martes, regreso antes de las 15:00 (vuelo 23:59).'},
-{o:385,a:1,t:'Almuerzo y hotel en Aguas Calientes',d:'Comer liviano.'},
-{h:'Tarde',p:6,t:'Boletos de bus Consettur para el día de la visita',d:'Av. Hermanos Ayar, 5:00–21:00. Tarde libre: aguas termales y mercado.'},
-{h:'Día MP',p:7,t:'Machu Picchu 🎉',d:'Bus temprano o subir a pie. Llegar 30 min antes del horario. Poncho, agua, DNI y entrada.'},
-{h:'Regreso',t:'Tren a Ollantaytambo + colectivo/taxi a Cusco',d:'Con varias horas de margen para el vuelo del martes 23:59.'}];
+{h:'Dom 20:40',p:4,t:'Subir al tren (sale 21:00) → Aguas Calientes',d:'Ya tienen los pasajes. Llegada aprox. 22:30. Mochilas a mano, DNI y pasajes.'},
+{h:'Dom ~22:30',t:'Llegada a Aguas Calientes → hotel',d:'Caminar al hospedaje (todo está a 5–10 min). Avisar al hotel que llegan tarde. Dormir temprano.'},
+{h:'Lun 5:30',p:5,t:'Centro Cultural de Machupicchu Pueblo → entradas 2-A / 2-B',d:'DNI original de los dos. Pedir entrada para el MARTES a las 09:00 (si no hay, 08:00; nunca 10:00 o más tarde por el tren de las 13:00). Si no hay 2-A/2-B: 1-B o 3-B.',tag:['ok','objetivo']},
+{h:'Lun mañana',p:6,t:'Bus Consettur para el martes',d:'Subida y bajada, tarifa nacional US$15 c/u. Online (comprar.caminoalamaravilla.com) o en Av. Hermanos Ayar.'},
+{h:'Lun día',t:'Día libre en Aguas Calientes',d:'Aguas termales, mercado, descanso. Si no hay respuesta de Flavio, trabajo remoto con datos de respaldo. Pedir al hotel guardar mochilas el martes.'},
+{h:'Mar 7:30',t:'Desayuno, check-out y dejar mochilas en el hotel',d:'Entrar a la ciudadela solo con lo mínimo: DNI, entradas, agua, poncho.'},
+{h:'Mar 8:00',p:6,t:'Cola del bus a la ciudadela',d:'Llegar a la puerta ~8:30.'},
+{h:'Mar 9:00',p:7,t:'Machu Picchu 🎉 (Circuito 2)',d:'Ritmo constante. A las 11:15 tienen que estar saliendo, aunque falte algo.',tag:['warn','salir 11:15']},
+{h:'Mar 11:15',p:6,t:'Bus de bajada',d:'Si la cola está larga, ponerse en la fila enseguida.'},
+{h:'Mar 12:00',t:'Buscar mochilas en el hotel',d:'Y caminar a la estación.'},
+{h:'Mar 12:30',p:4,t:'En la estación',d:'Tren de vuelta a las 13:00 (pasajes pagados, US$40 c/u, asientos).'},
+{h:'Mar 13:00',t:'🚆 Tren de vuelta → Ollantaytambo → Cusco',d:'Llegada a Ollantaytambo ~14:30; colectivo o taxi a Cusco (~16:30–17:00).'},
+{h:'Mar noche',t:'✈️ Aeropuerto de Cusco → vuelo a Lima 23:59',d:'Con mucho margen.'}];
 const PLACES=[
 ['Pucara\'s Hotel (Chaparro 181)',-13.51985,-71.98400],
 ['Paradero de colectivos · calle Pavitos',-13.52302,-71.97909],
@@ -126,11 +125,11 @@ const PLACES=[
 ['Bus Consettur · Av. Hermanos Ayar (aprox.)',-13.15530,-72.52680],
 ['Ciudadela de Machu Picchu',-13.16434,-72.54501]];
 const gm=i=>'https://www.google.com/maps/dir/?api=1&destination='+PLACES[i][1]+','+PLACES[i][2];
-const KEY='guia-mp-v3';const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
-const dep=document.getElementById('dep');dep.value=localStorage.getItem('guia-mp-dep')||'06:35';
+const KEY='guia-mp-v4';const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+const dep={value:'00:00'};
 function hm(m){m=((m%1440)+1440)%1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
 function hora(s){if(s.o===undefined)return s.h;const [H,M]=dep.value.split(':').map(Number);const b=H*60+M;return (s.a?'~':'')+hm(b+s.o)+(s.o2?'–'+hm(b+s.o2):'')}
-dep.oninput=()=>{localStorage.setItem('guia-mp-dep',dep.value);rs()};
+
 const st=saved.st||STEPS.map(()=>false);const box=document.getElementById('steps');
 function save(){localStorage.setItem(KEY,JSON.stringify({st,pk}))}
 function rs(){box.innerHTML='';STEPS.forEach((s,i)=>{const c=document.createElement('div');c.className='card step'+(st[i]?' done':'');c.innerHTML='<input type="checkbox" '+(st[i]?'checked':'')+'><div><div class="t"><span class="hr">'+hora(s)+'</span> '+s.t+(s.tag?'<span class="tag '+s.tag[0]+'">'+s.tag[1]+'</span>':'')+'</div><div class="d">'+s.d+(s.p!==undefined?' <a class="mapl" target="_blank" href="'+gm(s.p)+'">📍 Cómo llegar</a>':'')+'</div></div>';c.onclick=e=>{if(e.target.tagName==='A')return;st[i]=!st[i];save();rs()};box.appendChild(c)});const p=Math.round(st.filter(Boolean).length/STEPS.length*100);document.getElementById('pct').textContent=p+'%';document.getElementById('barI').style.width=p+'%'}
